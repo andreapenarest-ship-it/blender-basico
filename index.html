@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlenderLab 3D | Guía Completa e Interactiva desde Cero</title>
+    <!-- Enlace directo en la misma carpeta para evitar errores de ruta -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- Librería para generar el PDF con nombre, curso y nota -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div id="progress-bar"></div>
+
+    <!-- 1. INICIO Y MENÚ DE NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">❖</span> Blender<strong>Lab</strong>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#que-es">¿Qué es Blender?</a></li>
+                <li><a href="#funciones">Funciones</a></li>
+                <li><a href="#como-usar">Cómo Usarlo</a></li>
+                <li><a href="#tutorial">Tutorial Visual</a></li>
+                <li><a href="#actividad">Simulador 3D</a></li>
+                <li><a href="#evaluacion">Cuestionario</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="btn-icon" title="Cambiar tema">☀️</button>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="badge">Dibujo Técnico • 3.º de Bachillerato</span>
+            <h1>Descubre <span>Blender</span> y el Modelado 3D desde Cero</h1>
+            <p>Aprende qué es Blender, cuáles son sus herramientas principales, cómo dar tus primeros pasos y evalúa tus conocimientos descargando tu certificado en PDF.</p>
+            <div class="hero-buttons">
+                <a href="#que-es" class="btn btn-primary">Empezar a Leer</a>
+                <a href="#actividad" class="btn btn-secondary">Probar Simulador 3D</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 2. ¿QUÉ ES BLENDER? -->
+        <section id="que-es" class="card-section">
+            <h2>1. ¿Qué es Blender?</h2>
+            <p><strong>Blender</strong> es una suite profesional de creación de contenido en tres dimensiones (3D), completamente <strong>gratuita y de código abierto (Open Source)</strong> bajo licencia GNU GPL. Esto significa que cualquier estudiante o profesional puede descargarlo, usarlo y crear proyectos comerciales sin pagar licencias.</p>
+            <div class="grid-3">
+                <div class="card stage-card">
+                    <h3>Libre y Multiplataforma</h3>
+                    <p>Funciona en Windows, macOS y Linux con un tamaño ligero y actualizaciones constantes de su comunidad mundial.</p>
+                </div>
+                <div class="card stage-card">
+                    <h3>Todo en Uno</h3>
+                    <p>Reúne en un solo programa todo el flujo de trabajo 3D: desde dibujar una figura básica hasta crear una película animada.</p>
+                </div>
+                <div class="card stage-card">
+                    <h3>Usos en la Industria</h3>
+                    <p>Se utiliza para diseñar videojuegos, arquitectura, piezas para impresión 3D, efectos visuales (VFX) y animación.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FUNCIONES PRINCIPALES E INTERFAZ -->
+        <section id="funciones" class="card-section">
+            <h2>2. Funciones Principales e Interfaz de Blender</h2>
+            <p>Cuando abres Blender por primera vez, el programa te ofrece herramientas divididas en áreas de trabajo llamadas <strong>editores</strong>:</p>
+            <div class="grid-2">
+                <div class="info-box">
+                    <h4>🧊 Modelado 3D y Escultura</h4>
+                    <p>Permite construir objetos desde figuras simples (cubos, esferas, cilindros) o esculpir formas orgánicas como si fueran arcilla digital.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🎨 Materiales, Texturas e Iluminación</h4>
+                    <p>Puedes dar color, brillo, transparencia (vidrio, metal, madera) y colocar luces reales para dar realismo a la escena.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🎬 Renderizado (Eevee y Cycles)</h4>
+                    <p>El <strong>render</strong> convierte tu escena 3D en una imagen o video final. Blender incluye <strong>Eevee</strong> (ultrarrápido en tiempo real) y <strong>Cycles</strong> (fotorrealista con trazado de rayos).</p>
+                </div>
+                <div class="info-box">
+                    <h4>🎞️ Animación y Simulación Física</h4>
+                    <p>Permite mover personajes, simular tela, líquidos, humo y gravedad mediante la <strong>Línea de Tiempo (Timeline)</strong>.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.6rem; color: var(--accent-blue);">Partes principales de la pantalla:</h3>
+            <ul class="styled-list">
+                <li><strong>Vista 3D (3D Viewport):</strong> El área central grande donde ves y modificas tus objetos.</li>
+                <li><strong>Listado (Outliner):</strong> Panel superior derecho que enlista todos los objetos, luces y cámaras de tu proyecto.</li>
+                <li><strong>Editor de Propiedades:</strong> Panel inferior derecho con pestañas para ajustar dimensiones, modificadores, materiales y render.</li>
+            </ul>
+        </section>
+
+        <!-- 4. CÓMO USAR BLENDER (NAVEGACIÓN, EJES, MODOS Y ATAJOS) -->
+        <section id="como-usar" class="card-section">
+            <h2>3. ¿Cómo se usa Blender? Fundamentos Básicos</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>A. Navegación con el Mouse</h3>
+                    <ul class="styled-list">
+                        <li><strong>Orbitar (Girar alrededor):</strong> Mantén presionada la rueda del mouse y muévelo.</li>
+                        <li><strong>Desplazar (Mover la vista):</strong> Presiona <kbd>Shift</kbd> + rueda del mouse.</li>
+                        <li><strong>Zoom (Acercar / Alejar):</strong> Gira la rueda del mouse hacia adelante o atrás.</li>
+                        <li><strong>Vistas exactas:</strong> Teclado numérico <kbd>1</kbd> (Frontal), <kbd>3</kbd> (Lateral) y <kbd>7</kbd> (Superior).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>B. Los 3 Ejes del Espacio (X, Y, Z)</h3>
+                    <p>Todo objeto en Blender se ubica mediante tres ejes de colores:</p>
+                    <div class="axis-badges">
+                        <span class="axis x">Eje X (Rojo): Ancho — Izquierda / Derecha</span>
+                        <span class="axis y">Eje Y (Verde): Profundidad — Adelante / Atrás</span>
+                        <span class="axis z">Eje Z (Azul): Altura — Arriba / Abajo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3>C. Modos de Trabajo (<kbd>Tab</kbd>)</h3>
+                    <p><strong>Modo Objeto (Object Mode):</strong> Sirve para mover, rotar o escalar el objeto completo como una sola pieza.</p>
+                    <p style="margin-top: 0.5rem;"><strong>Modo Edición (Edit Mode):</strong> Se activa con la tecla <kbd>Tab</kbd> y permite deformar el objeto modificando sus 3 componentes básicos: <strong>Vértices</strong> (puntos, tecla <kbd>1</kbd>), <strong>Aristas</strong> (líneas, tecla <kbd>2</kbd>) y <strong>Caras</strong> (superficies, tecla <kbd>3</kbd>).</p>
+                </div>
+                <div class="card">
+                    <h3>D. Las 3 Transformaciones Clave</h3>
+                    <ul class="styled-list">
+                        <li><strong>Mover (Grab) — Tecla <kbd>G</kbd>:</strong> Desplaza el objeto. Si presionas <kbd>G</kbd> + <kbd>Z</kbd>, solo sube o baja.</li>
+                        <li><strong>Rotar (Rotate) — Tecla <kbd>R</kbd>:</strong> Gira el objeto alrededor de un eje.</li>
+                        <li><strong>Escalar (Scale) — Tecla <kbd>S</kbd>:</strong> Hace el objeto más grande o más pequeño.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.8rem; color: var(--accent-blue);">Buscador de Atajos de Teclado</h3>
+            <input type="text" id="shortcut-search" class="search-input" placeholder="🔍 Busca un comando (ej. Extruir, Agregar, Tab, Biselar)...">
+            <div class="table-responsive">
+                <table id="shortcuts-table">
+                    <thead>
+                        <tr>
+                            <th>Atajo</th>
+                            <th>Comando</th>
+                            <th>Función en Blender</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><kbd>G</kbd></td><td>Mover (Grab)</td><td>Desplaza la selección libremente o sobre un eje (X, Y, Z).</td></tr>
+                        <tr><td><kbd>R</kbd></td><td>Rotar (Rotate)</td><td>Gira el objeto o cara seleccionada.</td></tr>
+                        <tr><td><kbd>S</kbd></td><td>Escalar (Scale)</td><td>Cambia el tamaño del objeto.</td></tr>
+                        <tr><td><kbd>Tab</kbd></td><td>Cambiar Modo</td><td>Alterna entre Modo Objeto y Modo Edición.</td></tr>
+                        <tr><td><kbd>Shift</kbd> + <kbd>A</kbd></td><td>Agregar (Add)</td><td>Inserta figuras primitivas (Cubo, Esfera, Cilindro, Cono, Plano, Toroide).</td></tr>
+                        <tr><td><kbd>E</kbd></td><td>Extruir (Extrude)</td><td>Saca o hunde nueva geometría a partir de una cara seleccionada.</td></tr>
+                        <tr><td><kbd>I</kbd></td><td>Insertar cara (Inset)</td><td>Crea una cara más pequeña dentro de otra cara.</td></tr>
+                        <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Biselar (Bevel)</td><td>Redondea los bordes filosos de una figura.</td></tr>
+                        <tr><td><kbd>X</kbd></td><td>Eliminar (Delete)</td><td>Borra el objeto o elemento seleccionado.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. TUTORIAL PASO A PASO (CON DIAGRAMAS SVG INTEGRADOS, SIN SUBIR IMÁGENES) -->
+        <section id="tutorial" class="card-section">
+            <h2>4. Tutorial Guiado: Cómo Modelar una Taza en 4 Pasos</h2>
+            <p>Así es como se aplica todo lo anterior para construir tu primer objeto 3D en Blender:</p>
+            <div class="grid-2">
+                <div class="step-card">
+                    <span class="step-num">Paso 1</span>
+                    <h4>Insertar un Cilindro</h4>
+                    <p>Borra el cubo inicial con <kbd>X</kbd>. Presiona <kbd>Shift</kbd> + <kbd>A</kbd> &rarr; <em>Malla &rarr; Cilindro</em> y entra a Modo Edición con <kbd>Tab</kbd>.</p>
+                    <svg viewBox="0 0 240 120" class="diagram-svg">
+                        <ellipse cx="120" cy="32" rx="45" ry="14" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+                        <path d="M75 32 L75 92 A45 14 0 0 0 165 92 L165 32" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+                        <text x="120" y="70" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Cilindro Base</text>
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">Paso 2</span>
+                    <h4>Hacer el hueco interior</h4>
+                    <p>Activa selección de caras (<kbd>3</kbd>), toca la tapa superior, presiona <kbd>I</kbd> para crear el borde y luego <kbd>E</kbd> hacia abajo para extruir el fondo.</p>
+                    <svg viewBox="0 0 240 120" class="diagram-svg">
+                        <ellipse cx="120" cy="32" rx="45" ry="14" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+                        <ellipse cx="120" cy="32" rx="34" ry="9" fill="#431407" stroke="#fed7aa" stroke-width="1.5"/>
+                        <path d="M75 32 L75 92 A45 14 0 0 0 165 92 L165 32" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+                        <text x="120" y="70" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Inset (I) + Extruir (E)</text>
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">Paso 3</span>
+                    <h4>Crear el asa de la taza</h4>
+                    <p>Selecciona dos caras del costado y usa <kbd>E</kbd> (Extruir) para proyectar el asa hacia afuera y unirla nuevamente al cuerpo.</p>
+                    <svg viewBox="0 0 240 120" class="diagram-svg">
+                        <path d="M162 45 C195 45, 195 82, 162 82" fill="none" stroke="#fb923c" stroke-width="10" stroke-linecap="round"/>
+                        <ellipse cx="115" cy="32" rx="45" ry="14" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+                        <ellipse cx="115" cy="32" rx="34" ry="9" fill="#431407"/>
+                        <path d="M70 32 L70 92 A45 14 0 0 0 160 92 L160 32" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+                        <text x="115" y="70" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Asa Extruida</text>
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">Paso 4</span>
+                    <h4>Suavizado Final</h4>
+                    <p>Vuelve a Modo Objeto con <kbd>Tab</kbd>, haz clic derecho sobre la taza y elige <em>Sombrear suave (Shade Smooth)</em>.</p>
+                    <svg viewBox="0 0 240 120" class="diagram-svg">
+                        <defs>
+                            <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#f97316"/>
+                                <stop offset="50%" stop-color="#fdba74"/>
+                                <stop offset="100%" stop-color="#c2410c"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M162 45 C195 45, 195 82, 162 82" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+                        <ellipse cx="115" cy="32" rx="45" ry="14" fill="#fdba74"/>
+                        <ellipse cx="115" cy="32" rx="34" ry="9" fill="#431407"/>
+                        <path d="M70 32 L70 92 A45 14 0 0 0 160 92 L160 32" fill="url(#cupGrad)"/>
+                        <text x="115" y="70" fill="#1e293b" font-size="11" text-anchor="middle" font-weight="bold">Modelo Suavizado</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ACTIVIDAD INTERACTIVA: SIMULADOR 3D EN CANVAS (100% FUNCIONAL) -->
+        <section id="actividad" class="card-section interactive-box">
+            <h2>5. Práctica Interactiva: Simulador de Transformaciones 3D</h2>
+            <p><strong>Instrucciones:</strong> Arrastra las barras deslizantes, gira el cubo directamente con el mouse sobre el visor o usa el botón de giro automático. Completa los <strong>3 retos prácticos</strong>:</p>
+            
+            <div class="challenges-bar">
+                <div class="challenge-item" id="chal-1">⬜ <strong>Reto 1 (Mover X):</strong> Pon X en <code>60</code> px</div>
+                <div class="challenge-item" id="chal-2">⬜ <strong>Reto 2 (Rotar):</strong> Gira a <code>45°</code></div>
+                <div class="challenge-item" id="chal-3">⬜ <strong>Reto 3 (Escalar):</strong> Pon escala en <code>1.4x</code></div>
+            </div>
+
+            <div class="simulator-layout">
+                <div class="viewport-3d">
+                    <canvas id="blender-canvas" width="520" height="320"></canvas>
+                    <div id="sim-feedback" class="sim-status">Posición: (0, 0) | Rotación: 0° | Escala: 1.0x</div>
+                </div>
+
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label>Mover Eje X (<kbd>G</kbd> + <kbd>X</kbd>): <strong><span id="val-x">0</span> px</strong></label>
+                        <input type="range" id="ctrl-x" min="-120" max="120" step="5" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label>Mover Eje Y (<kbd>G</kbd> + <kbd>Y</kbd>): <strong><span id="val-y">0</span> px</strong></label>
+                        <input type="range" id="ctrl-y" min="-70" max="70" step="5" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label>Rotar (<kbd>R</kbd>): <strong><span id="val-r">0</span>°</strong></label>
+                        <input type="range" id="ctrl-r" min="-180" max="180" step="5" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label>Escalar (<kbd>S</kbd>): <strong><span id="val-s">1.0</span>x</strong></label>
+                        <input type="range" id="ctrl-s" min="0.5" max="1.6" step="0.1" value="1">
+                    </div>
+                    <div class="sim-btn-row">
+                        <button type="button" id="btn-demo-spin" class="btn btn-primary">▶️ Girar Automático</button>
+                        <button type="button" id="btn-reset-sim" class="btn btn-secondary">🔄 Reiniciar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EVALUACIÓN DE CONOCIMIENTOS (10 PREGUNTAS + HACER PDF) -->
+        <section id="evaluacion" class="card-section">
+            <h2>6. Cuestionario de Evaluación y Certificado PDF</h2>
+            <p>Escribe tu <strong>Nombre</strong> y <strong>Curso</strong>, responde las <strong>10 preguntas</strong> basadas en lo que acabas de aprender y descarga tu PDF con la calificación obtenida.</p>
+            
+            <form id="quiz-form">
+                <div class="student-data-box">
+                    <div class="input-group">
+                        <label for="student-name">Nombre y Apellido *</label>
+                        <input type="text" id="student-name" placeholder="Ej. Mateo Cevallos" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="student-course">Curso / Paralelo *</label>
+                        <input type="text" id="student-course" placeholder="Ej. 3.º de Bachillerato 'B'" required>
+                    </div>
+                </div>
+
+                <div id="quiz-questions-container"></div>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="btn btn-primary">✅ Finalizar y Calificar</button>
+                    <button type="button" id="btn-reset-quiz" class="btn btn-secondary">🔄 Reiniciar Cuestionario</button>
+                </div>
+            </form>
+
+            <div id="quiz-result" class="result-panel hidden">
+                <div id="result-summary"></div>
+                <button type="button" id="btn-download-pdf" class="btn btn-pdf">📄 Hacer PDF (Descargar Nota y Resultados)</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. CRÉDITOS Y REFERENCIAS -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>BlenderLab 3D</h3>
+                <p>Plataforma educativa para <strong>Dibujo Técnico</strong> — Tercero de Bachillerato.</p>
+                <p><strong>Autor:</strong> [Escribe aquí tu Nombre y Apellido]</p>
+            </div>
+            <div>
+                <h4>Referencias</h4>
+                <ul>
+                    <li>Blender Foundation. (2026). <em>Blender Reference Manual</em>. https://docs.blender.org/</li>
+                    <li>MDN Web Docs. <em>Documentación de HTML5, CSS3 y JavaScript</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enlace directo en la misma carpeta -->
+    <script src="script.js"></script>
+</body>
+</html>
